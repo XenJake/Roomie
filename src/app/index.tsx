@@ -4,8 +4,30 @@
 //   return <Redirect href={"/splash" as never} />;
 // }
 
-import SplashScreen from "./splash";
+import { Redirect } from "expo-router";
+import { useEffect, useState } from "react";
+
+import { getSessionUser } from "@/services/auth";
 
 export default function IndexRoute() {
-  return <SplashScreen />;
+  const [sessionReady, setSessionReady] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    async function resolveSession() {
+      const user = await getSessionUser();
+      setIsAuthenticated(Boolean(user));
+      setSessionReady(true);
+    }
+
+    resolveSession();
+  }, []);
+
+  if (!sessionReady) {
+    return null;
+  }
+
+  return (
+    <Redirect href={(isAuthenticated ? "/household" : "/welcome") as never} />
+  );
 }

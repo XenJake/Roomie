@@ -14,6 +14,7 @@ type PrimaryButtonProps = {
   onPress: () => void;
   variant?: "primary" | "secondary";
   style?: StyleProp<ViewStyle>;
+  disabled?: boolean;
 };
 
 export function PrimaryButton({
@@ -21,18 +22,21 @@ export function PrimaryButton({
   onPress,
   variant = "primary",
   style,
+  disabled = false,
 }: PrimaryButtonProps) {
   const [pressed, setPressed] = useState(false);
 
   return (
     <Pressable
-      onPress={onPress}
-      onPressIn={() => setPressed(true)}
+      onPress={disabled ? undefined : onPress}
+      onPressIn={() => !disabled && setPressed(true)}
       onPressOut={() => setPressed(false)}
+      disabled={disabled}
       style={({ pressed: isPressed }) => [
         styles.base,
         variant === "primary" ? styles.primary : styles.secondary,
         style,
+        disabled && styles.disabled,
         isPressed || pressed ? styles.pressed : null,
       ]}
     >
@@ -70,6 +74,9 @@ const styles = StyleSheet.create({
   },
   pressed: {
     transform: [{ scale: 0.98 }],
+  },
+  disabled: {
+    opacity: 0.7,
   },
   label: {
     color: "#FFFFFF",

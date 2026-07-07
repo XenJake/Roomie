@@ -8,15 +8,12 @@ import { Colors, Spacing } from "@/constants/theme";
 
 export default function SplashScreen() {
   useEffect(() => {
-  console.log("Splash mounted");
+    const timer = setTimeout(() => {
+      router.replace("/welcome" as never);
+    }, 1800);
 
-  const timer = setTimeout(() => {
-    console.log("Navigating...");
-    router.replace("/welcome");
-  }, 1800);
-
-  return () => clearTimeout(timer);
-}, []);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <ScreenContainer centered>
